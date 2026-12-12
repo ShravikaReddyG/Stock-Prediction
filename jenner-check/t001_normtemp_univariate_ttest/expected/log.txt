@@ -1,0 +1,77 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-in for HW1.normtemp: 30 rows of BodyTemp and HeartRate */
+5          libname HW1 (work);
+NOTE: Library HW1 uses 1 concatenated paths.
+6          data HW1.normtemp;
+7            input BodyTemp HeartRate;
+8            datalines;
+39         ;
+40         run;
+
+NOTE: The data set HW1.NORMTEMP has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         *******************************************
+43         * Homework1
+44         * last updated: June 7, 2021
+45         *******************************************;
+46
+47         dm 'clear log'; dm 'clear output';  /* clear log and output */
+48
+49         /* libname HW1 is defined in autoexec.sas for this bundle */
+50         title;
+51
+52         	** Load body temperature data;;
+53         proc contents data = HW1.normtemp;
+54         	run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         ** Create histograms of continuous variables;;
+57         proc univariate data=HW1.normtemp normal noprint;
+58         	var BodyTemp HeartRate;
+59         	histogram BodyTemp HeartRate / normal kernel;
+60         	inset mean std n / position = ne;
+61         	label BodyTemp = 'Body Temperature (F)';
+62         	label HeartRate = 'Heart Rate Distribution (bpm)';
+63         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.21 seconds
+      
+
+64
+65         **99% CI**;;
+66         proc means data=hw1.normtemp maxdec=2 alpha = 0.01
+67          n mean std stderr clm;
+68          var BodyTemp;
+69          title '99% Confidence Interval for SAT';
+70         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         ** One-sample t-test for mean body temp of 98.6;;
+73         proc ttest data=HW1.normtemp sides=2 h0=98.6 alpha = 0.01
+74         	plots (shownull) = intervalplot;
+75         	var BodyTemp;
+76         	title "One-sample t-test under h0 = 98.6F";
+77         run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.23 seconds
+      
+
+78

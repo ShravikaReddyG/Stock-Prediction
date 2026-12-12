@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_normtemp_univariate_ttest",
+  "source_file": "Stock_Prediction.sas",
+  "source_blob_sha": "ee564959f877b07a75440c8bfed6185795cb59c6",
+  "source_commit": "2928f906718a8bb28839080e02a1259849e08f72",
+  "notes": "Body-temperature homework: PROC CONTENTS, UNIVARIATE (normal+kernel histograms), MEANS 99% CLM, TTEST h0=98.6. Analysis steps unchanged; the local libname is defined in autoexec.sas and HW1.normtemp is 30 sample rows."
+}
