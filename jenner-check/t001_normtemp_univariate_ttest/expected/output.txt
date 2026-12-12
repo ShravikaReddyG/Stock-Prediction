@@ -1,0 +1,131 @@
+                                                                                 16:47 Saturday, December 12, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        HW1.NORMTEMP           Observations          30
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/12/2026 16:47:04    Observation Length    16
+                          Last Modified        12/12/2026 16:47:04    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    506
+Filename            /tmp/work/r_e45b0f88cd074a79a49d8cf6afeddfbd/work/de99e1a1-02bb-4900-83ae-fe5ce4e1a6a6/normtemp.parq
+                    uet
+Release Created     1.5.139
+Host Created        LINUX
+Inode Number        15815569
+Access Permission   rw-r--r--
+File Size (bytes)   1987
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                             #    Variable     Type    Len
+
+                                             1    BodyTemp     Num       8
+                                             2    HeartRate    Num       8
+
+
+
+      Fitted Normal Distribution for BodyTemp (Body Temperature (F))
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu            98.2
+Std Dev     Sigma     0.613638
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.12087266   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.05913331   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq    0.38197571   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0     96.90000     96.77246
+     5.0     97.10000     97.19066
+    10.0     97.20000     97.41359
+    25.0     97.80000     97.78611
+    50.0     98.25000     98.20000
+    75.0     98.70000     98.61389
+    90.0     98.90000     98.98641
+    95.0     99.10000     99.20934
+    99.0     99.30000     99.62754
+
+
+
+
+      Fitted Normal Distribution for HeartRate (Heart Rate Distribution (bpm))
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        73.33333
+Std Dev     Sigma     5.053734
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.08580783   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.02606078   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq    0.17338702   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0     63.00000     61.57659
+     5.0     64.00000     65.02068
+    10.0     66.00000     66.85671
+    25.0     70.00000     69.92464
+    50.0     74.00000     73.33333
+    75.0     76.00000     76.74203
+    90.0     80.00000     79.80995
+    95.0     81.00000     81.64599
+    99.0     83.00000     85.09008
+
+                                            99% Confidence Interval for SAT      16:47 Saturday, December 12, 2026     2
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : BodyTemp
+
+                    N            Mean         Std Dev       Std Error       Lower 99%       Upper 99%
+                                                                          CL for Mean     CL for Mean
+                   ----------------------------------------------------------------------------------
+                   30           98.20            0.61            0.11           97.89           98.51
+                   ----------------------------------------------------------------------------------
+
+                                           One-sample t-test under h0 = 98.6F    16:47 Saturday, December 12, 2026     3
+
+                                                  The TTEST Procedure
+                                                  Variable:  BodyTemp
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     30   98.2000    0.6136    0.1120   96.9000   99.3000
+
+                                   Mean     99% CL Mean       Std Dev    99% CL Std Dev  
+                               --------  --------  --------  --------  --------  --------
+                                98.2000   97.8912   98.5088    0.6136    0.4568    0.9123
+
+                                                    DF   t Value  Pr > |t|
+                                              --------  --------  --------
+                                                    29     -3.57    0.0013
+
